@@ -11,9 +11,10 @@
   "license": "MIT",
   "scripts": {
     "dev": "tsnd --respawn --clear --rs --env-file=.env src/app.ts",
-    "build": "rimraf ./dist && tsc && yarn prisma:migrate:prod",
-    "start": "yarn build && node --env-file=.env dist/app.js",
+    "build": "rimraf ./dist && tsc",
+    "start": "prisma migrate deploy && node dist/app.js",
     "prisma:migrate:prod": "prisma migrate deploy",
+    "prisma:generate": "prisma generate",
     "tailwind:css": "postcss public/css/tailwind.css -o public/css/styles.css -w"
   },
   "postcss": {
