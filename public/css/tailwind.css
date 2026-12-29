@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: 'Poppins';
+    font-display: fallback;
+    /* font-style: normal; */
+    /* font-weight: 400; */
+    /* font-display: swap; */
+    src: url('./../fonts/Poppins/Poppins-Regular.ttf') format('truetype');
+  }
+
+  html {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .input {
+    @apply border border-solid rounded-[10px] p-4 w-full bg-gray-light outline-none text-black
+  }
+
+  .otp-input {
+    @apply w-8 h-16 text-center text-xl bg-gray-medium font-extrabold text-black rounded p-1 outline-none focus:bg-gray min-[344px]:w-10 min-[358px]:w-12 min-[358px]:h-20 min-[375px]:w-12 min-[404px]:w-12 min-[458px]:text-2xl min-[458px]:p-4 min-[458px]:w-14 min-[598px]:w-[4.8rem] min-[598px]:h-28
+  }
+
+  .button {
+    @apply flex justify-center items-center border border-gray p-[10px] rounded-[30%] min-[440px]:p-[20px] min-[570px]:p-[30px] sm:p-4
+  }
+
+  .button-2 {
+    @apply bg-black rounded-[10px] w-full p-4 text-gray-light
+  }
+}

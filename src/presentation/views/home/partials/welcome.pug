@@ -1,0 +1,20 @@
+section(class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#29283e] to-[#22232e] p-8 md:p-10")
+  div(class="relative z-10 max-w-xl")
+    div(class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#6c63ff]/30 bg-[#6c63ff]/10 px-3 py-1.5 text-xs font-medium text-[#a9a3ff]")
+      span(class="h-2 w-2 rounded-full bg-[#6c63ff]")
+      | AUTHENTICATION SUCCESSFUL
+
+    h1(class="mb-3 text-3xl font-bold tracking-tight md:text-4xl")
+      | Welcome back,
+      br
+      span(class="text-[#8c85ff]") #{user.name}!
+
+    p(class="max-w-md text-sm leading-6 text-[#a39b9b] md:text-base")
+      | You're successfully authenticated. Your account is ready and everything is working as expected.
+
+    a(href="/profile" class="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#6c63ff] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#6c63ff]/20 transition hover:bg-[#5b52ed]")
+      | View my profile
+      span →
+
+  div(class="pointer-events-none absolute -right-10 -top-20 h-72 w-72 rounded-full border-[40px] border-[#6c63ff]/10")
+  div(class="pointer-events-none absolute -bottom-32 right-40 h-64 w-64 rounded-full bg-[#6c63ff]/10 blur-3xl")

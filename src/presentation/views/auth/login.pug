@@ -1,0 +1,59 @@
+extends ../layout
+
+block head
+  include ../partials/head
+  title Inicio Sesion
+
+block content
+  section(class=" w-[90%] m-auto pt-[2rem] relative z-[1] lg:m-[unset] sm:w-[80%] md:w-[70%] lg:w-[60%] lg:pl-[5rem] lg:pt-[2rem] xl:w-[50%] xl:pl-[12rem]")
+    h1(class="text-black text-[2rem] min-[327px]:text-[2.3rem] sm:text-5xl") Bienvenido
+    p(class="text-gray text-[16px] mt-[-5px] min-[327px]:text-[20px] sm:mt-[.5rem] sm:text-2xl") Inicie sesión con su cuenta
+
+    div(class="flex justify-between gap-5 my-8 min-[280px]:gap-8 min-[440px]:gap-10  min-[440px]:my-3 xl:my-5")
+      button(class="button" id="btn-google")
+        img(src="/images/google.svg", alt="google icon image")
+
+      button(class="button" id="btn-discord")
+        img(src="/images/discord-icon-blue.svg", alt="discord icon image")
+
+      button(class="button" id="btn-facebook")
+        img(src="/images/facebook.svg", alt="facebook icon image")
+
+      button(class="button" id="btn-github")
+        img(src="/images/github.svg", alt="github icon image")
+
+    div(class="flex justify-between items-center")
+      span(class="w-[45%] h-0.5 bg-gray")
+      p(class="") o
+      span(class="w-[45%] h-0.5 bg-gray")
+
+    form(action="/api/login" method="POST" class="mt-5 mb-5 flex flex-col gap-y-8 md:gap-y-7" id="login-form")
+      div(class="relative" id="field-email")
+        label Correo electrónico
+          input(class="input" id="" required name="email" type="email" placeholder="Ej: LuisinhoDev@google.com")
+        p(class="text-error text-xs absolute top-full hidden") Correo es requerido
+
+      div(class="relative" id="field-password")
+        label Contraseña
+          input(class="input" id="field-pass" required name="password" type="password" placeholder="************")
+        img(src="/images/eyes-off.svg", alt="image eyes input" class="absolute right-3 cursor-pointer top-[50%]" id="btn-eyes")
+        p(class="text-error text-xs absolute top-full hidden") Contraseña es requerido
+
+      div(class="mt-[.6rem] relative")
+        button(class="bg-black rounded-[10px] w-full p-4 text-gray-light hover:pointer" type="submit") Iniciar sesión
+        p(class=`text-error text-[13px] absolute bottom-full error-server ${ !error ? 'hidden' : 'block' }`)= error
+
+    div(class="grid grid-cols-1 gap-[10px] min-[340px]:gap-0 min-[366px]:grid-cols-[2fr_1fr] min-[412px]:grid-cols-[1fr_max-content] lg:grid-cols-[max-content_max-content] lg:justify-between")
+      p(class="text-black text-xs sm:text-sm") ¿No tiene cuenta?
+        a(href="/register" class="ml-1 text-blue hover:underline cursor-pointer") Regístrate ahora
+      a(href="/forgot" class="text-blue text-xs text-left hover:underline cursor-pointer min-[366px]:text-right sm:text-sm") ¿olvidó su contraseña?
+
+  section(class="hidden lg:block lg:pt-[3rem]")
+    img(src="/images/login-1.svg", alt="login image" class="w-full")
+
+block image-foot
+  img(src="/images/wave 2.svg", alt="footer image" class="w-full")
+
+block scripts
+  script(src="/js/auth/index.js" type="module")
+  script(src="/js/auth/login.js" type="module")

@@ -1,0 +1,54 @@
+extends ./home-layout
+
+block content
+  include ./partials/sidebar
+
+  main(class="min-h-screen pl-0 md:pl-64")
+    include ./partials/navbar
+
+    div(class="mx-auto max-w-7xl space-y-8 px-6 py-8 md:px-10")
+      include ./partials/welcome
+
+      // Overview
+      section
+        div(class="mb-5 flex items-center justify-between")
+          div
+            h2(class="text-lg font-semibold") Overview
+            p(class="mt-1 text-sm text-[#a39b9b]") Your account at a glance.
+
+        div(class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3")
+          div(class="rounded-2xl border border-white/5 bg-[#20212c] p-6")
+            div(class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#6c63ff]/15 text-xl text-[#8c85ff]") ✓
+            p(class="text-sm text-[#a39b9b]") Account status
+            p(class="mt-2 text-xl font-semibold") Active
+            p(class="mt-2 text-xs text-emerald-400") ● Authenticated
+
+          div(class="rounded-2xl border border-white/5 bg-[#20212c] p-6")
+            div(class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#6c63ff]/15 text-xl text-[#8c85ff]") ◉
+            p(class="text-sm text-[#a39b9b]") User profile
+            p(class="mt-2 truncate text-xl font-semibold") #{user.name}
+            p(class="mt-2 text-xs text-[#a39b9b]") Personal information
+
+          div(class="rounded-2xl border border-white/5 bg-[#20212c] p-6 sm:col-span-2 lg:col-span-1")
+            div(class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#6c63ff]/15 text-xl text-[#8c85ff]") ✉
+            p(class="text-sm text-[#a39b9b]") Email address
+            p(class="mt-2 truncate text-lg font-semibold") #{user.email}
+            p(class="mt-2 text-xs text-[#a39b9b]") Registered account
+
+      // Quick actions
+      section(class="rounded-2xl border border-white/5 bg-[#20212c] p-6")
+        h2(class="text-lg font-semibold") Quick actions
+        p(class="mt-1 text-sm text-[#a39b9b]") Manage your account.
+
+        div(class="mt-6 grid gap-4 sm:grid-cols-2")
+          a(href="/profile" class="flex items-center justify-between rounded-xl border border-white/5 bg-[#292a36] p-5 transition hover:border-[#6c63ff]/50")
+            div
+              p(class="font-medium") Edit profile
+              p(class="mt-1 text-xs text-[#a39b9b]") Update your information
+            span(class="text-xl text-[#8c85ff]") →
+
+          a(href="/settings" class="flex items-center justify-between rounded-xl border border-white/5 bg-[#292a36] p-5 transition hover:border-[#6c63ff]/50")
+            div
+              p(class="font-medium") Account settings
+              p(class="mt-1 text-xs text-[#a39b9b]") Manage preferences
+            span(class="text-xl text-[#8c85ff]") →

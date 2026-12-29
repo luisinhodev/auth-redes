@@ -1,0 +1,35 @@
+extends ../layout
+
+block head
+  include ../partials/head
+  title Verificar correo
+
+block main-content
+  section(class="flex flex-col gap-3 items-center pt-12 min-h-screen")
+    div(class="flex flex-col w-full items-center px-2")
+      img(src="/images/mailbox.svg", alt="verify image" class="max-w-[200px]")
+      div(class="bg-[#ff8888] text-gray-light text-sm w-auto p-4 rounded-lg")= error
+
+    div(class="border border-gray rounded-md shadow p-5 max-w-[95%] text-center sm:max-w-[70%] lg:max-w-[60%]")
+      h1(class="font-bold text-xl md:text-3xl mb-3") Por favor verifica tu cuenta
+      p(class="text-sm") Hemos enviado un correo electrónico a
+
+      strong(class="mb-3 inline-block text-sm user-server")= resendEmail
+
+      p(class="text-sm") Sólo tienes que hacer clic en Verificar correo electrónico para completar tu registro. Si no lo ves, es posible que tengas que
+        strong(class="text-sm")  revisar tu carpeta de correo no deseado
+      p(class="my-6 text-sm") ¿Sigues sin encontrar el correo electrónico? No hay problema
+      button(class="button-2 w-[initial] min-w-[208.33px] text-sm" id="btn-resend-verify") Reenviar verificacíon de cuenta
+
+      div(class="hidden items-center justify-center mt-1" id="container-msg")
+        img(src="", alt="icon success" class="max-w-5 img-verify")
+        p(class="" id="message") Reenviado correctamente.
+        img(src="", alt="icon success" class="max-w-5 img-verify")
+
+      //- div(class="flex items-center justify-center mt-1 text-red-500")
+      //-   img(src="/images/error.svg", alt="icon success" class="max-w-5")
+      //-   p(class="text-red-500 success-server") Reenviado correctamente.
+      //-   img(src="/images/error.svg", alt="icon success" class="max-w-5 text-red-500")
+
+block scripts
+  script(type="module", src="/js/auth/verify.js")

@@ -1,0 +1,46 @@
+extends ../layout
+
+block head
+  include ../partials/head
+  title Registro
+
+block content
+  section(class=" w-[90%] m-auto pt-[2rem] relative z-[1] lg:m-[unset] sm:w-[80%] md:w-[70%] lg:w-[60%] lg:pl-[5rem] lg:pt-[2rem] xl:w-[50%] xl:pl-[12rem]")
+    h1(class="text-black text-[2rem] min-[327px]:text-[2.3rem] sm:text-5xl") Empecemos
+    p(class="text-gray text-[16px] mt-[-5px] min-[327px]:text-[20px] sm:mt-[.5rem] sm:text-2xl") Cree su cuenta
+
+    form(action="/api/register" method="POST" class="mt-5 mb-5 flex flex-col gap-y-8 md:gap-y-7" id="register-form")
+
+      div(class="relative" id="field-username")
+        label(class="" id="name-user") Nombre
+          input(required class="input" type="text" name="username" placeholder="Ej: Luisinho Dev" autocomplete="off")
+        p(class="text-error text-xs absolute top-full hidden" id="name-error") El nombre debe tener más de 3 letras
+
+      div(class="relative" id="field-email")
+        label(class="") Correo electrónico
+          input(required class="input" type="email" name="email" placeholder="Ej: LuisinhoDev@google.com")
+        p(class="text-error text-xs absolute top-full hidden") Conrreo no válido
+
+      div(class="relative" id="field-password")
+        label(class="") Contraseña
+          input(required class="input" id="field-pass" type="password" name="password" placeholder="************")
+        img(src="/images/eyes-off.svg", alt="image eyes input" class="absolute right-3 cursor-pointer top-[50%]" id="btn-eyes")
+        p(class="text-error text-xs absolute top-full hidden") La contraseña debe incluir mayúsculas, minúsculas, números y debe tener más de 8 caracteres.
+
+      div(class="mt-[.6rem] relative")
+        button(class="bg-black rounded-[10px] w-full p-4 text-gray-light hover:pointer" type="submit" id="btn-register") Regístrate
+        p(class=`text-error text-[13px] absolute bottom-full error-server ${ !error ? 'hidden' : 'block' }`)= error
+
+    div(class="grid grid-cols-1 gap-[10px] min-[340px]:gap-0 min-[366px]:grid-cols-[2fr_1fr]")
+      p(class="text-black text-xs sm:text-sm") ¿Ya tiene una cuenta?
+        a(href="/login" class="ml-1 text-blue hover:underline cursor-pointer") Iniciar sesión
+
+  section(class="hidden lg:block lg:pt-[3rem]")
+    img(src="images/login-1.svg", alt="login image" class="w-full")
+
+block image-foot
+  img(src="images/wave 2.svg", alt="footer image" class="w-full")
+
+block scripts
+  script(src="/js/auth/index.js" type="module")
+  script(src="/js/auth/register.js" type="module")

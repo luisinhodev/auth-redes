@@ -1,0 +1,32 @@
+aside(class="fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-white/5 bg-[#1d1e28] px-5 py-6")
+  // Brand
+  a(href="/home" class="mb-12 flex items-center gap-3")
+    div(class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6c63ff]")
+      svg(class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+        path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z")
+    div
+      p(class="text-lg font-bold tracking-wide") Auth<span class="text-[#6c63ff]">Flow</span>
+      p(class="text-xs text-[#a39b9b]") Management panel
+
+  // Navigation
+  div(class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#a39b9b]") Menu
+
+  nav(class="space-y-2")
+    a(href="/home" class="flex items-center gap-3 rounded-xl bg-[#6c63ff]/15 px-4 py-3 text-sm font-medium text-[#a9a3ff]")
+      span(class="text-lg") ◈
+      | Dashboard
+
+    a(href="/profile" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-[#a39b9b] transition hover:bg-white/5 hover:text-white")
+      span(class="text-lg") ◉
+      | My Profile
+
+    a(href="/settings" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-[#a39b9b] transition hover:bg-white/5 hover:text-white")
+      span(class="text-lg") ⚙
+      | Settings
+
+  // Bottom
+  div(class="mt-auto border-t border-white/10 pt-5")
+    form(action="/auth/logout" method="POST")
+      button(type="submit" class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-[#a39b9b] transition hover:bg-red-500/10 hover:text-red-400")
+        span(class="text-lg") ↪
+        | Sign out

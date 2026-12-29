@@ -1,0 +1,39 @@
+extends ../layout
+
+block head
+  include ../partials/head
+  title Olvido su contraseña
+
+block content
+  section(class="hidden lg:block lg:pt-[3rem]")
+    img(src="images/forgot.svg", alt="login image" class="w-full")
+
+  section(class=" w-[90%] m-auto pt-[2rem] relative z-[1] lg:m-[unset] sm:w-[80%] md:w-[70%] lg:w-[60%] lg:mr-[3rem] lg:pt-[2rem] xl:w-[50%] xl:mr-[8rem]")
+    h1(class="text-black text-[2rem] min-[327px]:text-[1.9rem] min-[640px]:text-[2rem]") ¿Ha olvidado su contraseña?
+
+    form(action="/forgot-password/forgot" method="POST" class="mt-5 mb-5 flex flex-col gap-y-8 border border-gray p-2 rounded rounded-b-xl relative before:content[''] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-blue before:rounded-t-sm md:gap-y-7 sm:p-10" id="forgot-form")
+      div(class="mt-6 grid gap-y-3 sm:grid-cols-[max-content_1fr] sm:gap-x-3")
+        img(src="images/key-forgot.svg", alt="image form" class="m-auto")
+        p(class="text-sm") Introduce tu dirección de correo electrónico y te enviaremos un código OTP para restablecer tu contraseña.
+
+      div(class="relative" id="field-email")
+        label(class="font-bold") Correo electrónico
+          input(class="input font-normal text-sm" name="email" type="email" placeholder="Ej: LuisinhoDev@google.com" required)
+        p(class="text-error text-[13px] absolute top-full error-server success-server hidden") Correo no valido
+
+      div(class="mt-[.6rem] relative")
+        button(class="bg-black rounded-[10px] w-full p-4 text-gray-light hover:pointer" type="submit") Continuar
+        p(class=`text-error text-sm absolute bottom-full ${ !error ? 'hidden' : 'block' }`)= error
+
+
+    div(class="grid grid-cols-1 gap-y-2 min-[340px]:gap-0 min-[445px]:grid-cols-[max-content_max-content] min-[445px]:justify-between min-[366px]:items-center")
+      p(class="text-black text-xs sm:text-sm") ¿No tiene una cuenta?
+        a(href="/register" class="ml-1 text-blue hover:underline cursor-pointer") Regístrese ahora
+      div(class="text-center min-[366px]:text-right")
+        button(class="text-black text-xs cursor-pointer border border-gray px-3 py-1 rounded min-[366px]:text-right sm:text-sm" id="btn-forgot-back") Volver al inicio sesión
+
+block image-foot
+  img(src="images/wave 3.svg", alt="footer image" class="w-full")
+
+block scripts
+  script(type="module", src="/js/auth/forgot.js")

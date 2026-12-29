@@ -1,0 +1,16 @@
+doctype html
+html(lang="en")
+  head
+    block head
+      include ./partials/head
+      title página principal
+  body(class="")
+    block main-content
+      main(class="bg-gray-light text-black min-h-screen relative max-w-[1440px] m-auto lg:flex gap-5")
+        block content
+
+      footer(class="w-full absolute bottom-0 left-0 z-[0] max-w-[1440px] m-auto ab")
+        block image-foot
+
+    block scripts
+      script(src="js/app.js" type="module")

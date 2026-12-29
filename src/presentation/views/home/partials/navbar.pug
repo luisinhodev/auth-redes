@@ -1,0 +1,17 @@
+header(class="flex h-20 items-center justify-between border-b border-white/5 px-6 md:px-10")
+  div
+    p(class="text-sm text-[#a39b9b]") Dashboard
+    p(class="text-xs text-[#666675]") Home / Overview
+
+  div(class="flex items-center gap-4")
+    button(type="button" class="relative rounded-xl p-2 text-[#a39b9b] hover:bg-white/5")
+      span(class="text-xl") ♧
+      span(class="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#6c63ff]")
+
+    div(class="flex items-center gap-3")
+      div(class="hidden text-right sm:block")
+        p(class="text-sm font-medium") #{user.name}
+        p(class="text-xs text-[#a39b9b]") #{user.email}
+        p(class="text-xs text-[#a39b9b]") Account
+      div(class="flex h-10 w-10 items-center justify-center rounded-full bg-[#6c63ff] font-bold text-white")
+        = userInitial

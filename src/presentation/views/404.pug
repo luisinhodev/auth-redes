@@ -1,0 +1,17 @@
+extends ./layout
+
+block head
+  include ./partials/head
+  title page - Home
+
+block main-content
+  section(class="flex flex-col justify-center items-center min-h-screen min-[444px]:gap-10 lg:flex-row")
+    div(class="")
+      img(src="images/page_not_found.svg", alt="image not found 404" class="max-w-full h-[20rem]")
+    div(class="text-center shadow-md")
+      h2(class="text-3xl font-bold text-error shadow") Oops.
+      p(class="mt-2 text-error") We can't find the page you're looking for.
+      p(class="mt-2 text-sm") If may have expired. or there could be a typo. Maybe you can find what you need from our homepage
+      a(href="/" class="text-gray-light rounded mt-5 mb-5 inline-block bg-black py-2 px-5") Return
+
+block scripts

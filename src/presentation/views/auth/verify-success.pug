@@ -1,0 +1,17 @@
+extends ../layout
+
+block head
+  include ../partials/head
+  title Verificacion
+
+block main-content
+  section(class="flex flex-col gap-3 items-center pt-12 min-h-screen")
+    div(class="relative")
+      img(src="/images/check.svg", alt="verify image" class="max-w-[200px]")
+
+    div(class="border border-[#88ff97] rounded-md shadow p-5 max-w-[95%] text-center sm:max-w-[70%] lg:max-w-[60%]")
+      h5(class="text-xl md:text-2xl mb-3" id="success-server")
+      a(href="/" class="button-2 w-[initial] text-sm inline-block decoration-none") Regresar a la página principal
+
+block scripts
+  script(type="module", src="/js/auth/verify-success.js")

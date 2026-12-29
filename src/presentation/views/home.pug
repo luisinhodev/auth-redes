@@ -1,0 +1,30 @@
+extends ./layout
+
+block head
+  include ./partials/head
+  title página principal
+
+block main-content
+  header(class="bg-[#00cccc] flex justify-between items-center p-3")
+    span(class="font-bold")= user.name
+    div(class="text-right")
+      button(class="border border-black rounded px-5 py-2 hover:bg-blue btn-logout") Salir
+
+  section(class="grid grid-cols-2 grid-rows-3 gap-4 p-8")
+    div(class="shadow p-2 col-span-1 rounded-xl")
+      p(class="")
+        span(class="font-bold inline-block mr-2") User-id:
+        | #{user.id}
+      p(class="")
+        span(class="font-bold inline-block mr-2") Name:
+        | #{user.name}
+      p(class="")
+        span(class="font-bold inline-block mr-2") Email:
+        | #{user.email}
+      p(class="")
+        span(class="font-bold inline-block mr-2") Verify:
+        | #{user.verify}
+
+    div(class="bg-gray col-span-1 rounded-xl")
+    div(class="bg-gray col-span-2 rounded-xl")
+    div(class="bg-gray")

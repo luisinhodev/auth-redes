@@ -1,0 +1,38 @@
+extends ../layout
+
+block head
+  include ../partials/head
+  title codigo otp
+
+block content
+  section(class="hidden lg:block lg:pt-[3rem]")
+    img(src="images/otp.svg", alt="login image" class="w-full")
+
+  section(class=" w-[90%] m-auto pt-[2rem] relative z-[1] lg:m-[unset] min-[757px]:w-[80%] lg:w-[60%] lg:mr-[3rem] lg:pt-[2rem] xl:w-[50%] xl:mr-[8rem]")
+    h1(class="text-black text-[1.5rem] min-[344px]:text-[2rem] min-[640px]:text-[2.5rem]") verificación del código OTP
+
+    form(action="/forgot-password/verify" method="POST" id="otp-form" class="mt-5 mb-5 flex flex-col gap-y-8 border border-gray p-2 rounded rounded-b-xl relative before:content[''] before:absolute before:top-0 before:left-0 before:w-full before:h-1 before:bg-blue before:rounded-t-sm md:gap-y-7 sm:p-10")
+      div(class="mt-6 grid gap-y-3 sm:grid-cols-[max-content_1fr] sm:gap-x-3")
+        p(class="text-sm") Introduzca el código OTP enviado a su dirección de correo electrónico
+
+      div(id="otp" class="flex items-center justify-between gap-1 min-[458px]:gap-2")
+        input(type="text" name="one" id="first" class="otp-input" maxlength="1" autocomplete="off")
+        input(type="text" name="two" id="second" class="otp-input" maxlength="1" autocomplete="off")
+        input(type="text" name="three" id="third" class="otp-input" maxlength="1" autocomplete="off")
+        input(type="text" name="four" id="fourth" class="otp-input" maxlength="1" autocomplete="off")
+        input(type="text" name="five" id="fifth" class="otp-input" maxlength="1" autocomplete="off")
+        input(type="text" name="six" id="sixth" class="otp-input" maxlength="1" autocomplete="off")
+      div(class="mt-[.6rem] relative")
+        button(class="bg-black rounded-[10px] w-full p-4 text-gray-light hover:pointer text-sm min-[358px]:text-base" type="submit") Verificar código OTP
+        p(class=`text-error text-[13px] absolute bottom-full error-server ${ !error ? 'hidden' : 'block' }`)= error
+      div(class="text-center")
+        p(class="text-black text-sm") ¿No ha recibido el código?
+          p(class="ml-1 text-blue hover:underline cursor-pointer" id="btn-resend-otp") Vuelva a enviar
+      p(class="p-4 bg-[#88ff97] mt-1 rounded-md hidden success-server")
+      p(class="p-4 bg-[#ff8888] text-gray-light mt-1 rounded-md hidden err-server")
+
+block image-foot
+  img(src="images/wave 3.svg", alt="footer image" class="w-full")
+
+block scripts
+  script(src="/js/auth/otp.js" type="module")
