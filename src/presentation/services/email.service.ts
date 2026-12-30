@@ -1,4 +1,4 @@
-import nodemailer, { Transporter } from 'nodemailer'
+import nodemailer, { Transporter } from "nodemailer"
 
 interface SendEmailOptions {
   to: string | string[]
@@ -13,7 +13,6 @@ interface Attachement {
 }
 
 export class EmailService {
-
   private transporter: Transporter
 
   constructor(
@@ -27,16 +26,15 @@ export class EmailService {
       auth: {
         user: mailerEmail,
         pass: senderEmailPassword,
-      }
-    });
-   }
+      },
+    })
+  }
 
-  async sendEmail(options: SendEmailOptions):Promise<boolean> {
-    const { to, subject, htmlBody, attachements = [] } = options;
+  async sendEmail(options: SendEmailOptions): Promise<boolean> {
+    const { to, subject, htmlBody, attachements = [] } = options
 
     try {
-
-      if ( !this.postToProvider ) return true;
+      if (!this.postToProvider) return true
 
       const sentInformation = await this.transporter.sendMail({
         to: to,
@@ -46,9 +44,14 @@ export class EmailService {
       })
 
       // console.log(sentInformation)
-      return true;
+      return true
     } catch (err) {
-      return false;
+      console.error(
+        "Error al enviar correo:",
+        err instanceof Error ? err.message : err,
+      )
+
+      return false
     }
   }
 }
